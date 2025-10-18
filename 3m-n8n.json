@@ -1,0 +1,532 @@
+{
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtMinute": 30
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          -32,
+          0
+        ],
+        "id": "fd42f18b-8650-4011-9a50-dfd5f85be8fc",
+        "name": "Schedule Trigger"
+      },
+      {
+        "parameters": {
+          "url": "https://api.coinalyze.net/v1/ohlcv-history",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "symbols",
+                "value": "BTCUSDT_PERP.A"
+              },
+              {
+                "name": "interval",
+                "value": "={{ $('Set Variables (Look Back)').item.json.timeframe_hours == 24 ? 'daily' : $('Set Variables (Look Back)').item.json.timeframe_hours + 'hour' }}"
+              },
+              {
+                "name": "from",
+                "value": "={{ Math.floor(Date.now()/1000) - ($('Set Variables (Look Back)').item.json.lookback_candles * $('Set Variables (Look Back)').item.json.timeframe_hours * 3600) }}"
+              },
+              {
+                "name": "to",
+                "value": "={{ Math.floor(Date.now()/1000) }}"
+              },
+              {
+                "name": "limit",
+                "value": "={{ $('Set Variables (Look Back)').item.json.lookback_candles }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          416,
+          0
+        ],
+        "id": "3a5180b0-e1ea-412b-a454-08ee9616b9b0",
+        "name": "OHLCV → gives Price + Volume + CVD",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "V4T1MXTOEgOuvJl6",
+            "name": "Coinalyze API Key - Mohammad"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "url": "https://api.coinalyze.net/v1/open-interest-history",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "symbols",
+                "value": "BTCUSDT_PERP.A"
+              },
+              {
+                "name": "interval",
+                "value": "={{ $('Set Variables (Look Back)').item.json.timeframe_hours == 24 ? 'daily' : $('Set Variables (Look Back)').item.json.timeframe_hours + 'hour' }}"
+              },
+              {
+                "name": "from",
+                "value": "={{ Math.floor(Date.now()/1000) - ($('Set Variables (Look Back)').item.json.lookback_candles * $('Set Variables (Look Back)').item.json.timeframe_hours * 3600) }}"
+              },
+              {
+                "name": "to",
+                "value": "={{ Math.floor(Date.now()/1000) }}"
+              },
+              {
+                "name": "limit",
+                "value": "={{ $('Set Variables (Look Back)').item.json.lookback_candles }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          640,
+          0
+        ],
+        "id": "f384d37e-0563-4906-bf8c-fd48a0850fa2",
+        "name": "Open Interest",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "V4T1MXTOEgOuvJl6",
+            "name": "Coinalyze API Key - Mohammad"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "url": "https://api.coinalyze.net/v1/funding-rate-history",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "symbols",
+                "value": "BTCUSDT_PERP.A"
+              },
+              {
+                "name": "interval",
+                "value": "={{ $('Set Variables (Look Back)').item.json.timeframe_hours == 24 ? 'daily' : $('Set Variables (Look Back)').item.json.timeframe_hours + 'hour' }}"
+              },
+              {
+                "name": "from",
+                "value": "={{ Math.floor(Date.now()/1000) - ($('Set Variables (Look Back)').item.json.lookback_candles * $('Set Variables (Look Back)').item.json.timeframe_hours * 3600) }}"
+              },
+              {
+                "name": "to",
+                "value": "={{ Math.floor(Date.now()/1000) }}"
+              },
+              {
+                "name": "limit",
+                "value": "={{ $('Set Variables (Look Back)').item.json.lookback_candles }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          864,
+          0
+        ],
+        "id": "2fa27842-a5a6-4897-a303-9869d1783736",
+        "name": "Funding Rates",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "V4T1MXTOEgOuvJl6",
+            "name": "Coinalyze API Key - Mohammad"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "url": "https://api.coinalyze.net/v1/liquidation-history",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "symbols",
+                "value": "BTCUSDT_PERP.A"
+              },
+              {
+                "name": "interval",
+                "value": "={{ $('Set Variables (Look Back)').item.json.timeframe_hours == 24 ? 'daily' : $('Set Variables (Look Back)').item.json.timeframe_hours + 'hour' }}"
+              },
+              {
+                "name": "from",
+                "value": "={{ Math.floor(Date.now()/1000) - ($('Set Variables (Look Back)').item.json.lookback_candles * $('Set Variables (Look Back)').item.json.timeframe_hours * 3600) }}"
+              },
+              {
+                "name": "to",
+                "value": "={{ Math.floor(Date.now()/1000) }}"
+              },
+              {
+                "name": "limit",
+                "value": "={{ $('Set Variables (Look Back)').item.json.lookback_candles }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1088,
+          0
+        ],
+        "id": "39c5e3e5-fa8e-4811-99e2-f39ef51f6fba",
+        "name": "Liquidations",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "V4T1MXTOEgOuvJl6",
+            "name": "Coinalyze API Key - Mohammad"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "66f21eda-4384-4044-b03e-fdd5a70d00ec",
+                "name": "timeframe_hours",
+                "value": 4,
+                "type": "number"
+              },
+              {
+                "id": "ef93dcea-8ebb-4ba4-8805-c02f59bee9f4",
+                "name": "lookback_candles",
+                "value": 540,
+                "type": "number"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          192,
+          0
+        ],
+        "id": "5df92876-576a-4fdf-994f-a49ac67241d3",
+        "name": "Set Variables (Look Back)"
+      },
+      {
+        "parameters": {
+          "model": {
+            "__rl": true,
+            "value": "claude-sonnet-4-5-20250929",
+            "mode": "list",
+            "cachedResultName": "Claude Sonnet 4.5"
+          },
+          "options": {
+            "maxTokensToSample": 4096,
+            "thinking": true,
+            "thinkingBudget": 4095
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+        "typeVersion": 1.3,
+        "position": [
+          1488,
+          304
+        ],
+        "id": "fc929400-510a-4b52-8190-83e991712cbb",
+        "name": "Anthropic Chat Model",
+        "credentials": {
+          "anthropicApi": {
+            "id": "al5f7Lrs6ILthPgr",
+            "name": "mo-3m-ai-trader-production"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "// Get data from all nodes\nconst ohlcvData = $('OHLCV → gives Price + Volume + CVD').first().json.history;\nconst oiData = $('Open Interest').first().json.history;\nconst frData = $('Funding Rates').first().json.history;\nconst liqData = $('Liquidations').first().json.history;\n\n// Helper: round to n decimals\nconst round = (num, decimals) => {\n  if (num === undefined || num === null) return 0;\n  return Math.round(num * Math.pow(10, decimals)) / Math.pow(10, decimals);\n};\n\n// Create maps for fast lookup\nconst oiMap = new Map(oiData.map(d => [d.t, d]));\nconst frMap = new Map(frData.map(d => [d.t, d]));\nconst liqMap = new Map(liqData.map(d => [d.t, d]));\n\n// Merge all data by timestamp\nconst mergedData = ohlcvData.map((item, index) => {\n  const oi = oiMap.get(item.t) || {};\n  const fr = frMap.get(item.t) || {};\n  const liq = liqMap.get(item.t) || {};\n  \n  return {\n    candle: index,\n    timestamp: item.t,\n    price_o: round(item.o, 1),\n    price_h: round(item.h, 1),\n    price_l: round(item.l, 1),\n    price_c: round(item.c, 1),\n    vol_total: round(item.v, 1),\n    vol_buy: round(item.bv, 1),\n    trades_total: round(item.tx, 1),\n    trades_buy: round(item.btx, 1),\n    delta: (2 * item.bv - item.v),\n    oi_o: round(oi.o, 1),\n    oi_h: round(oi.h, 1),\n    oi_l: round(oi.l, 1),\n    oi_c: round(oi.c, 1),\n    fr_o: round(fr.o, 4),\n    fr_h: round(fr.h, 4),\n    fr_l: round(fr.l, 4),\n    fr_c: round(fr.c, 4),\n    liq_long: round(liq.l, 1),\n    liq_short: round(liq.s, 1)\n  };\n});\n\n// Calculate cumulative CVD\nlet cvdSum = 0;\nmergedData.forEach(item => {\n  cvdSum += item.delta;\n  item.cvd = round(cvdSum, 1);\n  delete item.delta;\n  delete item.timestamp;\n});\n\n// Build CSV\nconst headers = 'candle,price_open,price_high,price_low,price_close,volume_total,volume_buy,trades_total,trades_buy,cvd_cumulative,open_interest_open,open_interest_high,open_interest_low,open_interest_close,funding_rate_open,funding_rate_high,funding_rate_low,funding_rate_close,liquidations_long,liquidations_short';\n\nconst rows = mergedData.map(item => [\n  item.candle,\n  item.price_o,\n  item.price_h,\n  item.price_l,\n  item.price_c,\n  item.vol_total,\n  item.vol_buy,\n  item.trades_total,\n  item.trades_buy,\n  item.cvd,\n  item.oi_o,\n  item.oi_h,\n  item.oi_l,\n  item.oi_c,\n  item.fr_o,\n  item.fr_h,\n  item.fr_l,\n  item.fr_c,\n  item.liq_long,\n  item.liq_short\n].join(','));\n\nconst csv = [headers, ...rows].join('\\n');\n\nreturn [{ json: { csv } }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1312,
+          0
+        ],
+        "id": "a8ef8534-5405-46d2-8fc5-2255d235aca3",
+        "name": "Data Cleaner and Optimizer"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Get AI output - handle array format\nconst outputArray = $('AI Agent').first().json.output;\n\nlet output = '';\nif (Array.isArray(outputArray)) {\n  const textBlock = outputArray.find(block => block.type === 'text');\n  output = textBlock ? textBlock.text : '';\n} else {\n  output = outputArray;\n}\n\n// ===== UNIVERSAL CLEANING =====\nconst cleanText = (text) => {\n  if (!text) return 'N/A';\n  return text\n    .replace(/\\*\\*/g, '')           \n    .replace(/\\*/g, '')             \n    .replace(/_{2,}/g, '')          \n    .replace(/##\\s*/g, '')          // Remove markdown headers\n    .replace(/^[-•*]\\s*/gm, '')     // Remove bullet markers (don't normalize yet)\n    .replace(/\\s+/g, ' ')           \n    .trim();\n};\n\n// ===== SECTION EXTRACTION - HANDLES ALL FORMATS =====\nconst extractSection = (text, sectionNum) => {\n  // Try to find section boundaries (look for next section or end markers)\n  const nextMarkers = [\n    `${sectionNum + 1}.`,\n    '---',\n    'FINAL PATH',\n    'PRICE PATH',\n    'BASE DIRECTION',\n    'REVERSAL ZONES',\n    'FINAL VERDICT'\n  ];\n  \n  // Build regex to find section start (handles ##, **, or plain format)\n  const sectionPatterns = [\n    new RegExp(`##\\\\s*${sectionNum}\\\\.\\\\s*(.+?)\\\\n([\\\\s\\\\S]*?)(?=${nextMarkers.map(m => `\\\\n##\\\\s*${m}|\\\\n\\\\*\\\\*${m}|\\\\n${m}`).join('|')}|$)`, 'i'),\n    new RegExp(`\\\\*\\\\*${sectionNum}\\\\.\\\\s*(.+?)\\\\*\\\\*\\\\n([\\\\s\\\\S]*?)(?=${nextMarkers.map(m => `\\\\n##\\\\s*${m}|\\\\n\\\\*\\\\*${m}|\\\\n${m}`).join('|')}|$)`, 'i'),\n    new RegExp(`${sectionNum}\\\\.\\\\s*\\\\*\\\\*(.+?)\\\\*\\\\*\\\\n([\\\\s\\\\S]*?)(?=${nextMarkers.map(m => `\\\\n##\\\\s*${m}|\\\\n\\\\*\\\\*${m}|\\\\n${m}`).join('|')}|$)`, 'i'),\n    new RegExp(`${sectionNum}\\\\.\\\\s*(.+?)\\\\n([\\\\s\\\\S]*?)(?=${nextMarkers.map(m => `\\\\n##\\\\s*${m}|\\\\n\\\\*\\\\*${m}|\\\\n${m}`).join('|')}|$)`, 'i')\n  ];\n  \n  for (const pattern of sectionPatterns) {\n    const match = text.match(pattern);\n    if (match) {\n      return { \n        title: cleanText(match[1]), \n        content: match[2].trim() \n      };\n    }\n  }\n  \n  return null;\n};\n\n// ===== DIRECTION EXTRACTION - BULLETPROOF =====\nconst findDirection = (text) => {\n  // Try multiple patterns\n  const patterns = [\n    /\\*\\*7\\.\\s*BASE\\s+DIRECTION:\\s*(UP|DOWN)\\*\\*/i,\n    /##\\s*7\\.\\s*\\*\\*BASE\\s+DIRECTION:\\s*(UP|DOWN)\\*\\*/i,\n    /7\\.\\s*BASE\\s+DIRECTION:\\s*(UP|DOWN)/i,\n    /BASE\\s+DIRECTION[:\\s]+(UP|DOWN)/i,\n    /\\*\\*BASE\\s+DIRECTION:\\s*(UP|DOWN)\\*\\*/i,\n    /DIRECTION[:\\s]+(UP|DOWN)/i\n  ];\n  \n  for (const pattern of patterns) {\n    const match = text.match(pattern);\n    if (match) return match[1].toUpperCase();\n  }\n  \n  // Fallback: search near section 7\n  const section7Area = text.match(/7\\.[\\s\\S]{0,400}/i);\n  if (section7Area) {\n    const dir = section7Area[0].match(/\\b(UP|DOWN)\\b/i);\n    if (dir) return dir[1].toUpperCase();\n  }\n  \n  return 'UNKNOWN';\n};\n\n// ===== FINAL PATH EXTRACTION - MEGA BULLETPROOF =====\nconst extractFinalPath = (text) => {\n  // Strategy 1: Look for explicit markers\n  const pathMarkers = [\n    /\\*\\*FINAL PATH PREDICTION:\\*\\*[\\s\\n]+([\\s\\S]+?)(?=\\n\\n|Rationale:|$)/i,\n    /FINAL PATH PREDICTION:[\\s\\n]+([\\s\\S]+?)(?=\\n\\n|Rationale:|$)/i,\n    /##\\s*FINAL PATH PREDICTION[\\s\\n]+([\\s\\S]+?)(?=\\n\\n|Rationale:|$)/i,\n    /\\*\\*FINAL PATH:\\*\\*[\\s\\n]+([\\s\\S]+?)(?=\\n\\n|Rationale:|$)/i,\n    /FINAL PATH:[\\s\\n]+([\\s\\S]+?)(?=\\n\\n|Rationale:|$)/i,\n    /\\*\\*PRICE PATH:\\*\\*[\\s\\n]+([\\s\\S]+?)(?=\\n\\n|Rationale:|$)/i,\n    /PRICE PATH:[\\s\\n]+([\\s\\S]+?)(?=\\n\\n|Rationale:|$)/i,\n    /\\*\\*Price Path\\*\\*:[\\s\\n]+([\\s\\S]+?)(?=\\n\\n|Rationale:|$)/i\n  ];\n  \n  for (const marker of pathMarkers) {\n    const match = text.match(marker);\n    if (match) {\n      const cleaned = match[1]\n        .replace(/^---+\\s*/gm, '')\n        .replace(/\\n\\*\\*Risk.*$/i, '')\n        .replace(/\\n\\*\\*Rationale.*$/i, '')\n        .trim();\n      if (cleaned) return cleanText(cleaned);\n    }\n  }\n  \n  // Strategy 2: Look in section 8 for price path\n  const section8 = text.match(/8\\.[\\s\\S]*?(?=\\n\\n---|\\n\\n\\*\\*|$)/i);\n  if (section8) {\n    const pathInSection8 = section8[0].match(/\\*\\*?(UP|DOWN):.*?→.*?(?=\\n\\n|\\*\\*|$)/i);\n    if (pathInSection8) return cleanText(pathInSection8[0]);\n  }\n  \n  // Strategy 3: Find any UP/DOWN with arrows after section 7\n  const afterSection7 = text.split(/7\\./i)[1] || text;\n  const arrowPattern = afterSection7.match(/(UP|DOWN)[:\\s]+[^→\\n]*→[^→\\n]+(?:→[^\\n]*)?/i);\n  if (arrowPattern) return cleanText(arrowPattern[0]);\n  \n  // Strategy 4: Look for \"Path:\" or \"path scenario\"\n  const pathScenario = text.match(/path\\s+scenario:[\\s\\n]+([^\\n]+(?:\\n(?!##|\\*\\*)[^\\n]+)*)/i);\n  if (pathScenario) return cleanText(pathScenario[1]);\n  \n  return 'N/A';\n};\n\n// ===== SUPPORT/RESISTANCE EXTRACTION - ENHANCED =====\nconst extractLevels = (content, type) => {\n  if (!content) return 'N/A';\n  \n  // Try multiple patterns\n  const patterns = [\n    // Pattern 1: \"- **Type:** levels\"\n    new RegExp(`-\\\\s*\\\\*\\\\*${type}\\\\*\\\\*:?\\\\s*([^\\\\n]+)`, 'i'),\n    // Pattern 2: \"**Type:** levels\" or \"Type: levels\"\n    new RegExp(`\\\\*\\\\*${type}\\\\*\\\\*:?\\\\s*([^\\\\n]+)`, 'i'),\n    new RegExp(`${type}:\\\\s*([^\\\\n]+)`, 'i'),\n    // Pattern 3: \"- Type: levels\"\n    new RegExp(`-\\\\s*${type}:?\\\\s*([^\\\\n]+)`, 'i')\n  ];\n  \n  for (const pattern of patterns) {\n    const match = content.match(pattern);\n    if (match) {\n      // Clean and return\n      let result = match[1].trim();\n      // Remove any trailing pipe separators or extra text\n      result = result.split('|')[0].trim();\n      return cleanText(result);\n    }\n  }\n  \n  // Fallback: find type keyword and grab next content\n  if (content.toLowerCase().includes(type.toLowerCase())) {\n    const lines = content.split('\\n').map(l => l.trim()).filter(l => l);\n    const idx = lines.findIndex(l => \n      l.toLowerCase().startsWith('- ' + type.toLowerCase()) ||\n      l.toLowerCase().startsWith(type.toLowerCase())\n    );\n    \n    if (idx >= 0) {\n      // Extract from same line after colon\n      const sameLine = lines[idx].match(/:\\s*(.+)/);\n      if (sameLine) return cleanText(sameLine[1].split('|')[0]);\n      \n      // Or grab next line\n      if (lines[idx + 1]) return cleanText(lines[idx + 1].split('|')[0]);\n    }\n  }\n  \n  return 'N/A';\n};\n\n// ===== FORMAT CONTENT FOR HTML - CLEANED =====\nconst formatContent = (text) => {\n  if (!text) return 'N/A';\n  \n  return text\n    .split('\\n')\n    .map(line => line.trim())\n    .filter(line => line.length > 0)\n    .map(line => {\n      // Remove markdown\n      let cleaned = line\n        .replace(/\\*\\*/g, '')\n        .replace(/\\*/g, '')\n        .replace(/##\\s*/g, '');\n      \n      // Add bullet if line starts with dash\n      if (cleaned.startsWith('- ')) {\n        cleaned = '• ' + cleaned.substring(2);\n      } else if (!cleaned.startsWith('•')) {\n        // Add bullet if not already present and not a header-like line\n        if (!cleaned.match(/^[A-Z\\s]+:/)) {\n          cleaned = '• ' + cleaned;\n        }\n      }\n      \n      return cleaned.trim();\n    })\n    .filter(line => line !== '•' && line.length > 1)\n    .join('<br>');\n};\n\n// ===== EXTRACT ALL DATA =====\nconst direction = findDirection(output);\nconst directionColor = direction === 'UP' ? '#10b981' : direction === 'DOWN' ? '#ef4444' : '#6b7280';\n\nconst section1 = extractSection(output, 1);\nconst section2 = extractSection(output, 2);\nconst section3 = extractSection(output, 3);\nconst section4 = extractSection(output, 4);\nconst section5 = extractSection(output, 5);\nconst section6 = extractSection(output, 6);\nconst section8 = extractSection(output, 8);\n\nconst supportLevels = section1 ? extractLevels(section1.content, 'support') : 'N/A';\nconst resistanceLevels = section1 ? extractLevels(section1.content, 'resistance') : 'N/A';\n\nconst finalPath = extractFinalPath(output);\n\n// ===== BUILD HTML =====\nconst html = `\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>BTCUSDT Analysis</title>\n</head>\n<body style=\"margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f5f5f5;\">\n    <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color: #f5f5f5;\">\n        <tr>\n            <td style=\"padding: 20px 0;\">\n                <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);\">\n                    \n                    <tr>\n                        <td style=\"padding: 30px 30px 20px 30px; text-align: center; border-bottom: 3px solid ${directionColor};\">\n                            <h1 style=\"margin: 0; font-size: 24px; color: #1f2937; font-weight: 600;\">BTCUSDT Market Analysis</h1>\n                            <p style=\"margin: 10px 0 0 0; font-size: 14px; color: #6b7280;\">4-Hour Timeframe</p>\n                        </td>\n                    </tr>\n\n                    <tr>\n                        <td style=\"padding: 20px 30px;\">\n                            <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color: ${directionColor}; border-radius: 6px;\">\n                                <tr>\n                                    <td style=\"padding: 20px; text-align: center;\">\n                                        <p style=\"margin: 0; font-size: 14px; color: #ffffff; font-weight: 500; text-transform: uppercase; letter-spacing: 1px;\">Base Direction</p>\n                                        <h2 style=\"margin: 10px 0 0 0; font-size: 36px; color: #ffffff; font-weight: 700;\">${direction}</h2>\n                                    </td>\n                                </tr>\n                            </table>\n                        </td>\n                    </tr>\n\n                    <tr>\n                        <td style=\"padding: 20px 30px 10px 30px;\">\n                            <h3 style=\"margin: 0 0 15px 0; font-size: 16px; color: #1f2937; font-weight: 600; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;\">1. Key Liquidity Levels</h3>\n                            <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"border: 1px solid #e5e7eb; border-radius: 4px;\">\n                                <tr style=\"background-color: #f9fafb;\">\n                                    <th style=\"padding: 12px; text-align: left; font-size: 13px; color: #6b7280; font-weight: 600; border-bottom: 1px solid #e5e7eb;\">Type</th>\n                                    <th style=\"padding: 12px; text-align: left; font-size: 13px; color: #6b7280; font-weight: 600; border-bottom: 1px solid #e5e7eb;\">Levels</th>\n                                </tr>\n                                <tr>\n                                    <td style=\"padding: 12px; font-size: 14px; color: #10b981; font-weight: 500; border-bottom: 1px solid #e5e7eb;\">Support</td>\n                                    <td style=\"padding: 12px; font-size: 14px; color: #1f2937; border-bottom: 1px solid #e5e7eb;\">${supportLevels}</td>\n                                </tr>\n                                <tr>\n                                    <td style=\"padding: 12px; font-size: 14px; color: #ef4444; font-weight: 500;\">Resistance</td>\n                                    <td style=\"padding: 12px; font-size: 14px; color: #1f2937;\">${resistanceLevels}</td>\n                                </tr>\n                            </table>\n                        </td>\n                    </tr>\n\n                    <tr>\n                        <td style=\"padding: 20px 30px 10px 30px;\">\n                            <h3 style=\"margin: 0 0 10px 0; font-size: 16px; color: #1f2937; font-weight: 600; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;\">2. Liquidity Flow Changes</h3>\n                            <p style=\"margin: 0; font-size: 14px; color: #4b5563; line-height: 1.6;\">${section2 ? formatContent(section2.content) : 'N/A'}</p>\n                        </td>\n                    </tr>\n\n                    <tr>\n                        <td style=\"padding: 20px 30px 10px 30px;\">\n                            <h3 style=\"margin: 0 0 10px 0; font-size: 16px; color: #1f2937; font-weight: 600; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;\">3. Net Positions Analysis</h3>\n                            <p style=\"margin: 0; font-size: 14px; color: #4b5563; line-height: 1.6;\">${section3 ? formatContent(section3.content) : 'N/A'}</p>\n                        </td>\n                    </tr>\n\n                    <tr>\n                        <td style=\"padding: 20px 30px 10px 30px;\">\n                            <h3 style=\"margin: 0 0 10px 0; font-size: 16px; color: #1f2937; font-weight: 600; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;\">4. Market Sentiment</h3>\n                            <p style=\"margin: 0; font-size: 14px; color: #4b5563; line-height: 1.6;\">${section4 ? formatContent(section4.content) : 'N/A'}</p>\n                        </td>\n                    </tr>\n\n                    <tr>\n                        <td style=\"padding: 20px 30px 10px 30px;\">\n                            <h3 style=\"margin: 0 0 10px 0; font-size: 16px; color: #1f2937; font-weight: 600; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;\">5. Breakout/Reversal Potential</h3>\n                            <p style=\"margin: 0; font-size: 14px; color: #4b5563; line-height: 1.6;\">${section5 ? formatContent(section5.content) : 'N/A'}</p>\n                        </td>\n                    </tr>\n\n                    <tr>\n                        <td style=\"padding: 20px 30px 10px 30px;\">\n                            <h3 style=\"margin: 0 0 10px 0; font-size: 16px; color: #1f2937; font-weight: 600; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;\">6. Next Price Target</h3>\n                            <p style=\"margin: 0; font-size: 14px; color: #4b5563; line-height: 1.6;\">${section6 ? formatContent(section6.content) : 'N/A'}</p>\n                        </td>\n                    </tr>\n\n                    <tr>\n                        <td style=\"padding: 20px 30px 10px 30px;\">\n                            <h3 style=\"margin: 0 0 10px 0; font-size: 16px; color: #1f2937; font-weight: 600; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;\">8. Reversal Zones</h3>\n                            <p style=\"margin: 0; font-size: 14px; color: #4b5563; line-height: 1.6;\">${section8 ? formatContent(section8.content) : 'N/A'}</p>\n                        </td>\n                    </tr>\n\n                    <tr>\n                        <td style=\"padding: 20px 30px 30px 30px;\">\n                            <table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color: #f0fdf4; border-left: 4px solid ${directionColor}; border-radius: 4px;\">\n                                <tr>\n                                    <td style=\"padding: 20px;\">\n                                        <h3 style=\"margin: 0 0 10px 0; font-size: 16px; color: #1f2937; font-weight: 600;\">Final Path Prediction</h3>\n                                        <p style=\"margin: 0; font-size: 16px; color: #1f2937; font-weight: 500; line-height: 1.6;\">${finalPath}</p>\n                                    </td>\n                                </tr>\n                            </table>\n                        </td>\n                    </tr>\n\n                </table>\n            </td>\n        </tr>\n    </table>\n</body>\n</html>\n`;\n\nreturn [{ json: { html } }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1888,
+          0
+        ],
+        "id": "6353b768-0a91-48ff-bb3e-2d63c3050485",
+        "name": "Parse for Email"
+      },
+      {
+        "parameters": {
+          "sendTo": "mzoroufchi786@gmail.com, dorali.mohamad@gmail.com",
+          "subject": "==3M bit analysis: {{ $if($('Schedule Trigger').isExecuted, $('Schedule Trigger').item.json['Readable date'], new Date().toLocaleString()) }}",
+          "message": "={{ $json.html }}",
+          "options": {
+            "appendAttribution": false,
+            "ccList": "s.mohammad.keramati@gmail.com"
+          }
+        },
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.1,
+        "position": [
+          2112,
+          0
+        ],
+        "id": "a03c36e4-c4a0-4e01-a4fe-711bc43cdb14",
+        "name": "Send Results in Email",
+        "webhookId": "80ed46b8-5e27-4d3d-babb-97c07871617b",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "r7Yfa3RjFkaHeXAT",
+            "name": "SeyedMohammad Email"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=CSV data:\n{{ $('Data Cleaner and Optimizer').item.json.csv }}",
+          "options": {
+            "systemMessage": "You are a cryptocurrency market analyst. Analyze the provided CSV data containing BTCUSDT market metrics on 4-hour timeframe:\n\nDATA STRUCTURE:\n- candle: time index (0=oldest, increasing=newer)\n- price_open/high/low/close: OHLC prices\n- volume_total/volume_buy: total and buy-side volume\n- trades_total/trades_buy: trade counts\n- cvd_cumulative: cumulative volume delta (buy pressure indicator)\n- open_interest_open/high/low/close: futures OI\n- funding_rate_open/high/low/close: perpetual funding rates\n- liquidations_long/short: liquidation volumes\n\nANALYSIS TASKS:\n1. Key liquidity levels (support/resistance with high reliability)\n2. Liquidity flow changes (inflows/outflows)\n3. Net positions analysis (long vs short bias, overextension)\n4. Market sentiment (bullish/bearish dominance)\n5. Breakout/reversal potential at key levels\n6. Next price target (which level first)\n7. Base direction (UP or DOWN - choose one)\n8. Reversal zones (precise levels)\n\nINSTRUCTIONS:\n- Use ultra deep thinking with FOCUS on tasks 7-8 (direction + reversal zones), also for assesing your results and improving what you created.\n- Output: compact format, bullet points, no lengthy explanations\n- Price path: general direction with 2-3 key levels (e.g., \"UP: 120k → 122k → pullback 119k\")\n- Give ONE definitive scenario, no alternatives\n\nOUTPUT FORMAT:\nBrief analysis (1-2 lines per task) + Final path prediction"
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 2.2,
+        "position": [
+          1536,
+          0
+        ],
+        "id": "dde54fac-0def-4c31-8082-2dba8e4b1e2b",
+        "name": "AI Agent"
+      },
+      {
+        "parameters": {
+          "path": "3m",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -48,
+          176
+        ],
+        "id": "b119e662-6342-40fa-8de5-383780058abd",
+        "name": "Webhook",
+        "webhookId": "c0706fd2-54a9-4e47-bbe8-e3948e2064c5"
+      },
+      {
+        "parameters": {
+          "respondWith": "text",
+          "responseBody": "={{ $('Parse for Email').item.json.html }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.4,
+        "position": [
+          2320,
+          0
+        ],
+        "id": "2cabd7fe-a3eb-479a-83ad-96ddcfd764d4",
+        "name": "Respond to Webhook"
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+        "typeVersion": 1,
+        "position": [
+          1392,
+          416
+        ],
+        "id": "a6beaf6b-d66c-4de3-86bb-46f59be3bcd1",
+        "name": "DeepSeek Chat Model",
+        "credentials": {
+          "deepSeekApi": {
+            "id": "vrJv4ObT2F2EG1Pe",
+            "name": "DeepSeek Mo"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Schedule Trigger": {
+        "main": [
+          [
+            {
+              "node": "Set Variables (Look Back)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OHLCV → gives Price + Volume + CVD": {
+        "main": [
+          [
+            {
+              "node": "Open Interest",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Open Interest": {
+        "main": [
+          [
+            {
+              "node": "Funding Rates",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Funding Rates": {
+        "main": [
+          [
+            {
+              "node": "Liquidations",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Liquidations": {
+        "main": [
+          [
+            {
+              "node": "Data Cleaner and Optimizer",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Set Variables (Look Back)": {
+        "main": [
+          [
+            {
+              "node": "OHLCV → gives Price + Volume + CVD",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Anthropic Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Data Cleaner and Optimizer": {
+        "main": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse for Email": {
+        "main": [
+          [
+            {
+              "node": "Send Results in Email",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Send Results in Email": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "AI Agent": {
+        "main": [
+          [
+            {
+              "node": "Parse for Email",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Set Variables (Look Back)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "DeepSeek Chat Model": {
+        "ai_languageModel": [
+          []
+        ]
+      }
+    },
+    "pinData": {},
+    "meta": {
+      "templateCredsSetupCompleted": true,
+      "instanceId": "4038f86aed75b4257cd3135c6ea4fb97ebe552384b9778b3a0bfabcdc78f6d6d"
+    }
+  }

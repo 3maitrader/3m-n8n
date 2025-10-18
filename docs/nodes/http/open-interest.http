@@ -1,0 +1,10 @@
+# Open Interest
+# HTTP Request Node
+
+GET https://api.coinalyze.net/v1/open-interest-history
+Query Parameters:
+  symbols=BTCUSDT_PERP.A
+  interval=={{ $('Set Variables (Look Back)').item.json.timeframe_hours == 24 ? 'daily' : $('Set Variables (Look Back)').item.json.timeframe_hours + 'hour' }}
+  from=={{ Math.floor(Date.now()/1000) - ($('Set Variables (Look Back)').item.json.lookback_candles * $('Set Variables (Look Back)').item.json.timeframe_hours * 3600) }}
+  to=={{ Math.floor(Date.now()/1000) }}
+  limit=={{ $('Set Variables (Look Back)').item.json.lookback_candles }}
